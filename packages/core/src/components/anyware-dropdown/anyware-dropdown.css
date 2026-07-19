@@ -1,0 +1,67 @@
+:host {
+  display: inline-block;
+  font-family: var(--anyware-font-family-base);
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  display: contents;
+}
+
+.menu {
+  position: absolute;
+  z-index: 100;
+  min-width: 10rem;
+  margin: var(--anyware-space-1) 0;
+  padding: var(--anyware-space-1);
+  background: var(--anyware-color-background);
+  border: 1px solid var(--anyware-color-border);
+  border-radius: var(--anyware-radius-md);
+  box-shadow: var(--anyware-shadow-lg);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+:host([placement='bottom-start']) .menu {
+  top: 100%;
+  left: 0;
+}
+:host([placement='bottom-end']) .menu {
+  top: 100%;
+  right: 0;
+}
+:host([placement='top-start']) .menu {
+  bottom: 100%;
+  left: 0;
+}
+:host([placement='top-end']) .menu {
+  bottom: 100%;
+  right: 0;
+}
+
+.menu ::slotted(*) {
+  display: block;
+  padding: var(--anyware-space-2) var(--anyware-space-3);
+  font-size: var(--anyware-font-size-md);
+  color: var(--anyware-color-foreground);
+  border-radius: var(--anyware-radius-sm);
+  cursor: pointer;
+}
+
+.menu ::slotted(*:hover),
+.menu ::slotted(*:focus-visible) {
+  background: var(--anyware-color-surface);
+  outline: none;
+}
+
+.menu ::slotted([aria-disabled='true']) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

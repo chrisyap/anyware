@@ -1,0 +1,14 @@
+{
+  "name": "@anyware/site",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@anyware/core": "workspace:*",
+    "astro": "^7.1.1"
+  }
+}

@@ -1,0 +1,100 @@
+:host {
+  display: contents;
+  font-family: var(--anyware-font-family-base);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--anyware-space-4);
+  background: rgb(0 0 0 / 0.5);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  background: var(--anyware-color-background);
+  color: var(--anyware-color-foreground);
+  border-radius: var(--anyware-radius-lg);
+  box-shadow: var(--anyware-shadow-xl);
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--anyware-color-focus-ring);
+  outline-offset: 2px;
+}
+
+:host([size='sm']) .panel {
+  max-width: 24rem;
+}
+:host([size='md']) .panel {
+  max-width: 32rem;
+}
+:host([size='lg']) .panel {
+  max-width: 48rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--anyware-space-2);
+  padding: var(--anyware-space-4);
+  font-size: var(--anyware-font-size-lg);
+  font-weight: var(--anyware-font-weight-semibold);
+  border-bottom: 1px solid var(--anyware-color-border);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--anyware-radius-md);
+  background: transparent;
+  color: var(--anyware-color-foreground-muted);
+  font-size: var(--anyware-font-size-md);
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+}
+
+.close:hover {
+  background: var(--anyware-color-surface);
+  color: var(--anyware-color-foreground);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--anyware-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.body {
+  padding: var(--anyware-space-4);
+  overflow: auto;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--anyware-space-2);
+  padding: var(--anyware-space-4);
+}
+
+.footer:has(slot:not(:empty)) {
+  border-top: 1px solid var(--anyware-color-border);
+}
+
+.footer:not(:has(slot:not(:empty))) {
+  display: none;
+}

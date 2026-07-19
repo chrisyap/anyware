@@ -1,0 +1,65 @@
+/* Site-level styles. Layers on top of @anyware/core/global.css, which
+   supplies the --anyware-* design tokens used throughout. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--anyware-font-family-base);
+  background: var(--anyware-color-background);
+  color: var(--anyware-color-foreground);
+  line-height: var(--anyware-line-height-normal);
+}
+
+a {
+  color: var(--anyware-color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--anyware-space-6);
+}
+
+section {
+  padding: var(--anyware-space-16) 0;
+}
+
+.section-title {
+  font-size: var(--anyware-font-size-3xl);
+  font-weight: var(--anyware-font-weight-bold);
+  margin: 0 0 var(--anyware-space-4);
+}
+
+.section-subtitle {
+  font-size: var(--anyware-font-size-lg);
+  color: var(--anyware-color-foreground-muted);
+  margin: 0 0 var(--anyware-space-10);
+  max-width: 40rem;
+}
+
+code,
+pre {
+  font-family: var(--anyware-font-family-mono);
+}
+
+pre {
+  background: var(--anyware-color-surface);
+  border: 1px solid var(--anyware-color-border);
+  border-radius: var(--anyware-radius-md);
+  padding: var(--anyware-space-4);
+  overflow-x: auto;
+  font-size: var(--anyware-font-size-sm);
+}

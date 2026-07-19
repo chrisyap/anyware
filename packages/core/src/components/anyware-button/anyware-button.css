@@ -1,0 +1,78 @@
+:host {
+  display: inline-block;
+  font-family: var(--anyware-font-family-base);
+}
+
+:host([full-width]) {
+  display: block;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--anyware-space-2);
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--anyware-radius-md);
+  font: inherit;
+  font-weight: var(--anyware-font-weight-medium);
+  line-height: var(--anyware-line-height-tight);
+  cursor: pointer;
+  transition:
+    background-color var(--anyware-transition-base),
+    border-color var(--anyware-transition-base),
+    color var(--anyware-transition-base);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--anyware-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Sizes */
+:host([size='sm']) .button {
+  padding: var(--anyware-space-1) var(--anyware-space-3);
+  font-size: var(--anyware-font-size-sm);
+}
+
+:host([size='md']) .button {
+  padding: var(--anyware-space-2) var(--anyware-space-4);
+  font-size: var(--anyware-font-size-md);
+}
+
+:host([size='lg']) .button {
+  padding: var(--anyware-space-3) var(--anyware-space-5);
+  font-size: var(--anyware-font-size-lg);
+}
+
+/* Variants */
+:host([variant='primary']) .button {
+  background: var(--anyware-color-primary);
+  color: var(--anyware-color-primary-foreground);
+}
+:host([variant='primary']) .button:not(:disabled):hover {
+  background: var(--anyware-color-primary-hover);
+}
+
+:host([variant='secondary']) .button {
+  background: var(--anyware-color-surface);
+  color: var(--anyware-color-foreground);
+  border-color: var(--anyware-color-border);
+}
+:host([variant='secondary']) .button:not(:disabled):hover {
+  background: var(--anyware-color-border);
+}
+
+:host([variant='danger']) .button {
+  background: var(--anyware-color-danger);
+  color: var(--anyware-color-danger-foreground);
+}
+:host([variant='danger']) .button:not(:disabled):hover {
+  background: var(--anyware-color-danger-hover);
+}

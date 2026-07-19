@@ -1,0 +1,469 @@
+---
+import '@anyware/core/global.css';
+import '../styles/site.css';
+
+// TODO: update once these are actually deployed/published.
+const STORYBOOK_URL = '#';
+const GITHUB_URL = '#';
+const NPM_URL = '#';
+
+const frameworks = [
+  { name: 'Web Components', status: 'available' },
+  { name: 'Vanilla HTML/JS', status: 'available' },
+  { name: 'Svelte', status: 'available' },
+  { name: 'Angular', status: 'available' },
+  { name: 'React', status: 'coming soon' },
+  { name: 'Vue', status: 'coming soon' },
+];
+
+const components = [
+  { name: 'Button', description: 'Trigger actions, with variants, sizes, and icon slots.' },
+  { name: 'Input', description: 'Text input with label association and validation state.' },
+  { name: 'Card', description: 'Group related content with optional header/footer.' },
+  { name: 'Modal', description: 'Focus-trapped dialog with cancelable close events.' },
+  { name: 'Dropdown', description: 'Trigger + menu with full keyboard navigation.' },
+  { name: 'Tabs', description: 'Arrow-key navigable tabs, horizontal or vertical.' },
+  { name: 'Toast', description: 'Dismissible notification with pausable auto-dismiss.' },
+  { name: 'Badge', description: 'Small label for status, counts, or categorization.' },
+];
+---
+
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anyware -- one component library, every framework</title>
+    <meta
+      name="description"
+      content="Anyware is a component library built once as Web Components and shipped with thin wrappers for React and Vue -- no per-framework reimplementation."
+    />
+  </head>
+  <body>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>One component library. Every framework.</h1>
+        <p class="section-subtitle" style="margin-inline: auto;">
+          Anyware ships as native Web Components, so it works in React, Vue,
+          Svelte, Angular, or plain HTML from a single implementation --
+          themeable, accessible, and framework-agnostic by default.
+        </p>
+        <pre><code>npm install @anyware/core</code></pre>
+        <div class="hero-actions">
+          <a class="btn-like btn-primary" href="#quickstart">Get started</a>
+          <a class="btn-like btn-secondary" href={GITHUB_URL}>View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Framework support -->
+    <section class="frameworks">
+      <div class="container">
+        <div class="framework-strip">
+          {frameworks.map((fw) => (
+            <span class={`framework-pill ${fw.status === 'available' ? 'is-available' : 'is-soon'}`}>
+              <span class="dot"></span>
+              {fw.name}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Live demo -->
+    <section class="demo">
+      <div class="container">
+        <h2 class="section-title">See it live</h2>
+        <p class="section-subtitle">
+          These are the actual components, not screenshots -- rendered by
+          the same Web Components you'd install.
+        </p>
+
+        <div class="demo-grid">
+          <div class="demo-card">
+            <h3>Button</h3>
+            <div class="demo-row">
+              <anyware-button variant="primary">Primary</anyware-button>
+              <anyware-button variant="secondary">Secondary</anyware-button>
+              <anyware-button variant="danger">Danger</anyware-button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <h3>Input</h3>
+            <anyware-input label="Email" placeholder="you@example.com"></anyware-input>
+          </div>
+
+          <div class="demo-card">
+            <h3>Card</h3>
+            <anyware-card padding="sm">
+              <span slot="header">Card title</span>
+              A card with header, body, and footer sections.
+              <div slot="footer">
+                <anyware-button size="sm" variant="secondary">Action</anyware-button>
+              </div>
+            </anyware-card>
+          </div>
+
+          <div class="demo-card">
+            <h3>Modal</h3>
+            <anyware-button id="demo-modal-trigger" variant="secondary">Open modal</anyware-button>
+            <anyware-modal id="demo-modal">
+              <span slot="header">Example modal</span>
+              Focus is trapped inside this dialog while it's open.
+              <div slot="footer">
+                <anyware-button id="demo-modal-close" variant="secondary">Close</anyware-button>
+              </div>
+            </anyware-modal>
+          </div>
+
+          <div class="demo-card">
+            <h3>Dropdown</h3>
+            <anyware-dropdown>
+              <anyware-button slot="trigger" variant="secondary">Actions</anyware-button>
+              <div>Edit</div>
+              <div>Duplicate</div>
+              <div disabled>Delete</div>
+            </anyware-dropdown>
+          </div>
+
+          <div class="demo-card">
+            <h3>Tabs</h3>
+            <anyware-tabs>
+              <button slot="tab" data-tab="a">One</button>
+              <button slot="tab" data-tab="b">Two</button>
+              <div slot="panel" data-tab="a">First panel content.</div>
+              <div slot="panel" data-tab="b">Second panel content.</div>
+            </anyware-tabs>
+          </div>
+
+          <div class="demo-card">
+            <h3>Toast</h3>
+            <anyware-button id="demo-toast-trigger" variant="secondary">Show toast</anyware-button>
+            <anyware-toast id="demo-toast" variant="success" duration="4000">
+              Changes saved successfully.
+            </anyware-toast>
+          </div>
+
+          <div class="demo-card">
+            <h3>Badge</h3>
+            <div class="demo-row">
+              <anyware-badge variant="neutral">Neutral</anyware-badge>
+              <anyware-badge variant="primary">Primary</anyware-badge>
+              <anyware-badge variant="success">Success</anyware-badge>
+              <anyware-badge variant="warning">Warning</anyware-badge>
+              <anyware-badge variant="danger">Danger</anyware-badge>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Web Components -->
+    <section class="why">
+      <div class="container">
+        <h2 class="section-title">Why Web Components</h2>
+        <p class="section-subtitle">
+          Custom Elements are the one component model every framework
+          compiles down to natively. Building on top of that means one
+          implementation, not eight.
+        </p>
+        <div class="why-grid">
+          <div class="why-card">
+            <h3>Single source of truth</h3>
+            <p>
+              Behavior and styling are implemented once in Stencil, not
+              reimplemented per framework. Fix a bug once, everyone gets it.
+            </p>
+          </div>
+          <div class="why-card">
+            <h3>Themeable without forking</h3>
+            <p>
+              Every visual property is a CSS custom property. Override
+              <code>--anyware-*</code> tokens on any ancestor element,
+              including light/dark mode via a single attribute.
+            </p>
+          </div>
+          <div class="why-card">
+            <h3>Accessible by default</h3>
+            <p>
+              Focus trapping, roving tabindex, keyboard navigation, and ARIA
+              roles are built into each component, not left to consumers to
+              retrofit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick start -->
+    <section class="quickstart" id="quickstart">
+      <div class="container">
+        <h2 class="section-title">Quick start</h2>
+        <anyware-tabs id="quickstart-tabs">
+          <button slot="tab" data-tab="vanilla">Vanilla HTML</button>
+          <button slot="tab" data-tab="react">React</button>
+          <button slot="tab" data-tab="vue">Vue</button>
+
+          <div slot="panel" data-tab="vanilla">
+            <pre><code>{`import { defineCustomElements } from '@anyware/core/loader';
+defineCustomElements();`}</code></pre>
+            <pre><code>{`<anyware-button variant="primary">Click me</anyware-button>`}</code></pre>
+          </div>
+
+          <div slot="panel" data-tab="react">
+            <p class="coming-soon">
+              <anyware-badge variant="warning" pill>Coming soon</anyware-badge>
+              &nbsp;<code>@anyware/react</code> isn't published yet -- this is the planned API.
+            </p>
+            <pre><code>{`import { AnywareButton } from '@anyware/react';
+
+<AnywareButton variant="primary" onAnywareClick={handleClick}>
+  Click me
+</AnywareButton>`}</code></pre>
+          </div>
+
+          <div slot="panel" data-tab="vue">
+            <p class="coming-soon">
+              <anyware-badge variant="warning" pill>Coming soon</anyware-badge>
+              &nbsp;<code>@anyware/vue</code> isn't published yet -- this is the planned API.
+            </p>
+            <pre><code>{`<script setup>
+import { AnywareButton } from '@anyware/vue';
+</script>
+
+<template>
+  <AnywareButton variant="primary" @anyware-click="handleClick">
+    Click me
+  </AnywareButton>
+</template>`}</code></pre>
+          </div>
+        </anyware-tabs>
+      </div>
+    </section>
+
+    <!-- Component gallery -->
+    <section class="gallery">
+      <div class="container">
+        <h2 class="section-title">Components</h2>
+        <p class="section-subtitle">
+          Eight components today. Explore each one interactively in Storybook.
+        </p>
+        <div class="gallery-grid">
+          {components.map((c) => (
+            <a class="gallery-card" href={STORYBOOK_URL}>
+              <h3>{c.name}</h3>
+              <p>{c.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>MIT License</span>
+        <nav class="footer-links">
+          <a href={GITHUB_URL}>GitHub</a>
+          <a href={NPM_URL}>npm</a>
+          <a href={STORYBOOK_URL}>Storybook</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      import { defineCustomElements } from '@anyware/core/loader';
+      defineCustomElements();
+
+      const modal = document.getElementById('demo-modal') as (HTMLElement & { open: boolean }) | null;
+      document.getElementById('demo-modal-trigger')?.addEventListener('click', () => {
+        if (modal) modal.open = true;
+      });
+      document.getElementById('demo-modal-close')?.addEventListener('click', () => {
+        if (modal) modal.open = false;
+      });
+
+      const toast = document.getElementById('demo-toast') as (HTMLElement & { show: () => Promise<void> }) | null;
+      document.getElementById('demo-toast-trigger')?.addEventListener('click', () => {
+        toast?.show();
+      });
+    </script>
+
+    <style>
+      .hero {
+        padding-top: var(--anyware-space-16);
+        text-align: center;
+      }
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: var(--anyware-font-size-3xl);
+        font-weight: var(--anyware-font-weight-bold);
+        max-width: 40rem;
+        margin: 0 0 var(--anyware-space-4);
+      }
+      .hero pre {
+        margin-bottom: var(--anyware-space-6);
+      }
+      .hero-actions {
+        display: flex;
+        gap: var(--anyware-space-3);
+      }
+      .btn-like {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--anyware-space-3) var(--anyware-space-5);
+        border-radius: var(--anyware-radius-md);
+        font-size: var(--anyware-font-size-lg);
+        font-weight: var(--anyware-font-weight-medium);
+        border: 1px solid transparent;
+      }
+      .btn-like:hover {
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--anyware-color-primary);
+        color: var(--anyware-color-primary-foreground);
+      }
+      .btn-primary:hover {
+        background: var(--anyware-color-primary-hover);
+      }
+      .btn-secondary {
+        background: var(--anyware-color-surface);
+        color: var(--anyware-color-foreground);
+        border-color: var(--anyware-color-border);
+      }
+      .btn-secondary:hover {
+        background: var(--anyware-color-border);
+      }
+
+      .frameworks {
+        padding: var(--anyware-space-8) 0;
+        border-top: 1px solid var(--anyware-color-border);
+        border-bottom: 1px solid var(--anyware-color-border);
+      }
+      .framework-strip {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--anyware-space-3);
+      }
+      .framework-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--anyware-space-2);
+        padding: var(--anyware-space-1) var(--anyware-space-3);
+        border-radius: var(--anyware-radius-full);
+        border: 1px solid var(--anyware-color-border);
+        font-size: var(--anyware-font-size-sm);
+        color: var(--anyware-color-foreground-muted);
+      }
+      .framework-pill .dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--anyware-color-border);
+      }
+      .framework-pill.is-available .dot {
+        background: var(--anyware-color-success);
+      }
+      .framework-pill.is-available {
+        color: var(--anyware-color-foreground);
+      }
+
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        gap: var(--anyware-space-4);
+      }
+      .demo-card {
+        border: 1px solid var(--anyware-color-border);
+        border-radius: var(--anyware-radius-lg);
+        padding: var(--anyware-space-4);
+      }
+      .demo-card h3 {
+        margin: 0 0 var(--anyware-space-3);
+        font-size: var(--anyware-font-size-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--anyware-color-foreground-muted);
+      }
+      .demo-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--anyware-space-2);
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        gap: var(--anyware-space-6);
+      }
+      .why-card h3 {
+        margin: 0 0 var(--anyware-space-2);
+      }
+      .why-card p {
+        color: var(--anyware-color-foreground-muted);
+        margin: 0;
+      }
+
+      .coming-soon {
+        display: flex;
+        align-items: center;
+        margin: 0 0 var(--anyware-space-3);
+        color: var(--anyware-color-foreground-muted);
+        font-size: var(--anyware-font-size-sm);
+      }
+
+      #quickstart-tabs [slot='panel'] {
+        padding-top: var(--anyware-space-4);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: var(--anyware-space-4);
+      }
+      .gallery-card {
+        display: block;
+        border: 1px solid var(--anyware-color-border);
+        border-radius: var(--anyware-radius-lg);
+        padding: var(--anyware-space-4);
+        color: inherit;
+      }
+      .gallery-card:hover {
+        border-color: var(--anyware-color-primary);
+        text-decoration: none;
+      }
+      .gallery-card h3 {
+        margin: 0 0 var(--anyware-space-2);
+      }
+      .gallery-card p {
+        margin: 0;
+        color: var(--anyware-color-foreground-muted);
+        font-size: var(--anyware-font-size-sm);
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--anyware-color-border);
+        padding: var(--anyware-space-8) 0;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--anyware-color-foreground-muted);
+        font-size: var(--anyware-font-size-sm);
+      }
+      .footer-links {
+        display: flex;
+        gap: var(--anyware-space-4);
+      }
+    </style>
+  </body>
+</html>

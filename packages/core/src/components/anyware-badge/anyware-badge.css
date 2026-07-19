@@ -1,0 +1,44 @@
+:host {
+  display: inline-block;
+  font-family: var(--anyware-font-family-base);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem var(--anyware-space-2);
+  font-size: var(--anyware-font-size-xs);
+  font-weight: var(--anyware-font-weight-semibold);
+  line-height: var(--anyware-line-height-tight);
+  border-radius: var(--anyware-radius-sm);
+  white-space: nowrap;
+}
+
+:host([pill]) .badge {
+  border-radius: var(--anyware-radius-full);
+}
+
+:host([variant='neutral']) .badge {
+  background: var(--anyware-color-surface);
+  color: var(--anyware-color-foreground-muted);
+}
+
+:host([variant='primary']) .badge {
+  background: color-mix(in srgb, var(--anyware-color-primary) 15%, transparent);
+  color: var(--anyware-color-primary);
+}
+
+:host([variant='success']) .badge {
+  background: color-mix(in srgb, var(--anyware-color-success) 15%, transparent);
+  color: var(--anyware-color-success);
+}
+
+:host([variant='warning']) .badge {
+  background: color-mix(in srgb, var(--anyware-color-warning) 20%, transparent);
+  color: var(--anyware-amber-700);
+}
+
+:host([variant='danger']) .badge {
+  background: color-mix(in srgb, var(--anyware-color-danger) 15%, transparent);
+  color: var(--anyware-color-danger);
+}

@@ -1,0 +1,154 @@
+/*
+ * Anyware design tokens.
+ *
+ * All values are CSS custom properties, so consumers can theme without
+ * forking: override any --anyware-* variable on a parent element (or
+ * :root) and every component picks it up, including inside Shadow DOM --
+ * custom properties inherit through shadow boundaries even though other
+ * styles don't.
+ *
+ * Dark mode: set data-theme="dark" on <html> (or any ancestor element).
+ * No attribute, or any other value, renders the light theme. Semantic
+ * tokens (color-background, color-foreground, etc.) are what flip
+ * between themes; the raw palette scales themselves don't change.
+ */
+
+:root {
+  /* ---- Palette: neutral (gray) ---- */
+  --anyware-gray-50: #f9fafb;
+  --anyware-gray-100: #f3f4f6;
+  --anyware-gray-200: #e5e7eb;
+  --anyware-gray-300: #d1d5db;
+  --anyware-gray-400: #9ca3af;
+  --anyware-gray-500: #6b7280;
+  --anyware-gray-600: #4b5563;
+  --anyware-gray-700: #374151;
+  --anyware-gray-800: #1f2937;
+  --anyware-gray-900: #111827;
+
+  /* ---- Palette: brand (blue) ---- */
+  --anyware-blue-50: #eff6ff;
+  --anyware-blue-100: #dbeafe;
+  --anyware-blue-200: #bfdbfe;
+  --anyware-blue-300: #93c5fd;
+  --anyware-blue-400: #60a5fa;
+  --anyware-blue-500: #3b82f6;
+  --anyware-blue-600: #2563eb;
+  --anyware-blue-700: #1d4ed8;
+  --anyware-blue-800: #1e40af;
+  --anyware-blue-900: #1e3a8a;
+
+  /* ---- Palette: semantic hues ---- */
+  --anyware-red-500: #ef4444;
+  --anyware-red-600: #dc2626;
+  --anyware-red-700: #b91c1c;
+  --anyware-amber-500: #f59e0b;
+  --anyware-amber-600: #d97706;
+  --anyware-amber-700: #b45309;
+  --anyware-green-500: #22c55e;
+  --anyware-green-600: #16a34a;
+  --anyware-green-700: #15803d;
+
+  /* ---- Semantic color aliases (light theme, default) ---- */
+  --anyware-color-background: #ffffff;
+  --anyware-color-surface: var(--anyware-gray-50);
+  --anyware-color-foreground: var(--anyware-gray-900);
+  --anyware-color-foreground-muted: var(--anyware-gray-500);
+  --anyware-color-border: var(--anyware-gray-200);
+
+  --anyware-color-primary: var(--anyware-blue-600);
+  --anyware-color-primary-hover: var(--anyware-blue-700);
+  --anyware-color-primary-foreground: #ffffff;
+
+  --anyware-color-danger: var(--anyware-red-600);
+  --anyware-color-danger-hover: var(--anyware-red-700);
+  --anyware-color-danger-foreground: #ffffff;
+
+  --anyware-color-warning: var(--anyware-amber-500);
+  --anyware-color-warning-hover: var(--anyware-amber-600);
+  --anyware-color-warning-foreground: var(--anyware-gray-900);
+
+  --anyware-color-success: var(--anyware-green-600);
+  --anyware-color-success-hover: var(--anyware-green-700);
+  --anyware-color-success-foreground: #ffffff;
+
+  --anyware-color-focus-ring: var(--anyware-blue-500);
+
+  /* ---- Spacing scale (4px base) ---- */
+  --anyware-space-1: 0.25rem;
+  --anyware-space-2: 0.5rem;
+  --anyware-space-3: 0.75rem;
+  --anyware-space-4: 1rem;
+  --anyware-space-5: 1.25rem;
+  --anyware-space-6: 1.5rem;
+  --anyware-space-8: 2rem;
+  --anyware-space-10: 2.5rem;
+  --anyware-space-12: 3rem;
+  --anyware-space-16: 4rem;
+
+  /* ---- Radius scale ---- */
+  --anyware-radius-none: 0;
+  --anyware-radius-sm: 0.25rem;
+  --anyware-radius-md: 0.5rem;
+  --anyware-radius-lg: 0.75rem;
+  --anyware-radius-full: 9999px;
+
+  /* ---- Typography ---- */
+  --anyware-font-family-base:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --anyware-font-family-mono:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --anyware-font-size-xs: 0.75rem;
+  --anyware-font-size-sm: 0.875rem;
+  --anyware-font-size-md: 1rem;
+  --anyware-font-size-lg: 1.125rem;
+  --anyware-font-size-xl: 1.25rem;
+  --anyware-font-size-2xl: 1.5rem;
+  --anyware-font-size-3xl: 1.875rem;
+
+  --anyware-font-weight-regular: 400;
+  --anyware-font-weight-medium: 500;
+  --anyware-font-weight-semibold: 600;
+  --anyware-font-weight-bold: 700;
+
+  --anyware-line-height-tight: 1.25;
+  --anyware-line-height-normal: 1.5;
+  --anyware-line-height-relaxed: 1.75;
+
+  /* ---- Shadow scale ---- */
+  --anyware-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --anyware-shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --anyware-shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --anyware-shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* ---- Motion ---- */
+  --anyware-transition-fast: 100ms ease;
+  --anyware-transition-base: 150ms ease;
+}
+
+:root[data-theme='dark'] {
+  --anyware-color-background: var(--anyware-gray-900);
+  --anyware-color-surface: var(--anyware-gray-800);
+  --anyware-color-foreground: var(--anyware-gray-50);
+  --anyware-color-foreground-muted: var(--anyware-gray-400);
+  --anyware-color-border: var(--anyware-gray-700);
+
+  --anyware-color-primary: var(--anyware-blue-500);
+  --anyware-color-primary-hover: var(--anyware-blue-400);
+  --anyware-color-primary-foreground: var(--anyware-gray-900);
+
+  --anyware-color-warning-foreground: var(--anyware-gray-900);
+
+  --anyware-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --anyware-shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --anyware-shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --anyware-shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+}

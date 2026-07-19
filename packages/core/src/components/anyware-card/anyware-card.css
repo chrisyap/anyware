@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  font-family: var(--anyware-font-family-base);
+  color: var(--anyware-color-foreground);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--anyware-color-background);
+  border-radius: var(--anyware-radius-lg);
+  overflow: hidden;
+}
+
+:host([variant='outlined']) .card {
+  border: 1px solid var(--anyware-color-border);
+}
+
+:host([variant='elevated']) .card {
+  box-shadow: var(--anyware-shadow-md);
+}
+
+.header,
+.footer {
+  flex: none;
+  padding: 0;
+}
+
+.header:has(slot:not(:empty)) {
+  border-bottom: 1px solid var(--anyware-color-border);
+  font-weight: var(--anyware-font-weight-semibold);
+}
+
+.footer:has(slot:not(:empty)) {
+  border-top: 1px solid var(--anyware-color-border);
+}
+
+.body {
+  flex: 1;
+}
+
+/* Padding -- only applied to header/footer when they have content */
+:host([padding='sm']) .header:has(slot:not(:empty)),
+:host([padding='sm']) .footer:has(slot:not(:empty)),
+:host([padding='sm']) .body {
+  padding: var(--anyware-space-3);
+}
+
+:host([padding='md']) .header:has(slot:not(:empty)),
+:host([padding='md']) .footer:has(slot:not(:empty)),
+:host([padding='md']) .body {
+  padding: var(--anyware-space-4);
+}
+
+:host([padding='lg']) .header:has(slot:not(:empty)),
+:host([padding='lg']) .footer:has(slot:not(:empty)),
+:host([padding='lg']) .body {
+  padding: var(--anyware-space-6);
+}

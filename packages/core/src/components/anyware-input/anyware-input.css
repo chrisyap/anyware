@@ -1,0 +1,82 @@
+:host {
+  display: inline-block;
+  width: 100%;
+  font-family: var(--anyware-font-family-base);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--anyware-space-1);
+}
+
+.label {
+  font-size: var(--anyware-font-size-sm);
+  font-weight: var(--anyware-font-weight-medium);
+  color: var(--anyware-color-foreground);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--anyware-space-2);
+  background: var(--anyware-color-background);
+  border: 1px solid var(--anyware-color-border);
+  border-radius: var(--anyware-radius-md);
+  transition: border-color var(--anyware-transition-base);
+}
+
+.control:has(.input:focus-visible) {
+  border-color: var(--anyware-color-focus-ring);
+  outline: 2px solid var(--anyware-color-focus-ring);
+  outline-offset: 1px;
+}
+
+:host([invalid]) .control {
+  border-color: var(--anyware-color-danger);
+}
+
+:host([disabled]) .control {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: var(--anyware-color-foreground);
+}
+
+.input::placeholder {
+  color: var(--anyware-color-foreground-muted);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+/* Sizes */
+:host([size='sm']) .control {
+  padding: var(--anyware-space-1) var(--anyware-space-2);
+}
+:host([size='sm']) .input {
+  font-size: var(--anyware-font-size-sm);
+}
+
+:host([size='md']) .control {
+  padding: var(--anyware-space-2) var(--anyware-space-3);
+}
+:host([size='md']) .input {
+  font-size: var(--anyware-font-size-md);
+}
+
+:host([size='lg']) .control {
+  padding: var(--anyware-space-3) var(--anyware-space-4);
+}
+:host([size='lg']) .input {
+  font-size: var(--anyware-font-size-lg);
+}

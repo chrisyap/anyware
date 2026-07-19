@@ -1,0 +1,19 @@
+{
+  "name": "@anyware/storybook",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "@anyware/core": "workspace:*",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^10.5.2",
+    "@storybook/web-components": "^10.5.2",
+    "@storybook/web-components-vite": "^10.5.2",
+    "storybook": "^10.5.2"
+  }
+}
